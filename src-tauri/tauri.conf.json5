@@ -1,0 +1,37 @@
+{
+  productName: "Brain Sync",
+  version: "0.1.0",
+  identifier: "com.brainsync.app",
+  build: {
+    // dev server is already running; don't start it again
+    devUrl: "http://localhost:1422",
+    frontendDist: "../app-v2/dist"
+  },
+  app: {
+    security: {
+      csp: null
+    },
+    windows: [
+      {
+        fullscreen: false,
+        resizable: true,
+        title: "Brain Sync",
+        width: 1200,
+        height: 800
+      }
+    ]
+  },
+  bundle: {
+    active: true,
+    targets: "all",
+    icon: [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  },
+  plugins: {}
+}
+

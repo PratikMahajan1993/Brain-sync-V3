@@ -1,0 +1,94 @@
+# Brain Sync - AI Collaborative Platform
+
+## Project Overview
+Brain Sync is a collaborative AI brainstorming platform with:
+- Infinite canvas for real-time collaboration
+- User-defined AI specialists with custom API keys
+- Supabase backend with pgvector for RAG
+- Tauri desktop shell with React frontend
+- Real-time chat and collaboration features
+
+## Tech Stack
+- **Frontend**: React + TypeScript + Tailwind CSS
+- **Desktop**: Tauri (Rust)
+- **Backend**: Supabase (PostgreSQL + pgvector)
+- **AI**: Gemini 2.5 Flash (default), user-configurable providers
+- **Real-time**: Supabase Realtime
+- **State**: Zustand
+- **Canvas**: Konva.js or Fabric.js
+
+## Code Style Guidelines
+
+### TypeScript/React
+- Use functional components with hooks
+- Prefer TypeScript strict mode
+- Use proper type definitions for all props and state
+- Implement error boundaries for robust error handling
+- Use custom hooks for reusable logic
+
+### Rust/Tauri
+- Follow Rust naming conventions (snake_case)
+- Use proper error handling with Result<T, E>
+- Implement proper logging with tracing
+- Use serde for serialization
+- Follow Tauri security guidelines
+
+### Database/Supabase
+- Use Row Level Security (RLS) for all tables
+- Implement proper indexes for performance
+- Use pgvector for embeddings
+- Follow Supabase best practices
+
+## AI Integration Patterns
+- All AI specialists are user-configurable
+- Store API keys securely in Supabase secrets
+- Implement proper rate limiting and error handling
+- Use streaming responses for better UX
+- Implement proper RAG with vector search
+
+## File Organization
+```
+src/
+├── components/          # React components
+├── hooks/              # Custom React hooks
+├── stores/             # Zustand stores
+├── services/           # API services
+├── types/              # TypeScript type definitions
+├── utils/              # Utility functions
+└── canvas/             # Canvas-related components
+
+src-tauri/
+├── src/                # Rust source code
+├── Cargo.toml          # Rust dependencies
+└── tauri.conf.json     # Tauri configuration
+```
+
+## Development Workflow
+1. Always run `cargo check` before committing Rust code
+2. Use `npm run lint` for frontend code quality
+3. Test AI integrations thoroughly
+4. Implement proper error handling
+5. Use TypeScript strict mode
+6. Follow security best practices for API keys
+
+## AI Specialist Configuration
+- Users can add custom AI specialists
+- Each specialist has its own API key
+- Specialists are stored in Supabase with proper RLS
+- Default Gemini 2.5 Flash for generation
+- Use text-embedding-3-small for embeddings
+
+## Security Considerations
+- Never expose API keys in frontend code
+- Use Supabase RLS for data access control
+- Implement proper input validation
+- Use HTTPS for all API calls
+- Sanitize user inputs
+
+## Performance Guidelines
+- Implement proper loading states
+- Use React.memo for expensive components
+- Implement proper caching strategies
+- Use Supabase real-time efficiently
+- Optimize vector search queries
+

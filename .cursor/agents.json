@@ -1,0 +1,137 @@
+{
+  "agents": [
+    {
+      "name": "Code Review Agent",
+      "description": "Automatically reviews code changes for quality, security, and best practices",
+      "enabled": true,
+      "triggers": [
+        "on_save",
+        "on_commit"
+      ],
+      "config": {
+        "languages": [
+          "typescript",
+          "rust",
+          "javascript",
+          "json"
+        ],
+        "checks": [
+          "security",
+          "performance",
+          "best_practices",
+          "typos"
+        ]
+      }
+    },
+    {
+      "name": "Documentation Agent",
+      "description": "Automatically generates and updates documentation",
+      "enabled": true,
+      "triggers": [
+        "on_function_create",
+        "on_api_change"
+      ],
+      "config": {
+        "auto_generate": true,
+        "update_existing": true,
+        "formats": [
+          "jsdoc",
+          "rustdoc",
+          "readme"
+        ]
+      }
+    },
+    {
+      "name": "Test Generation Agent",
+      "description": "Generates unit tests for new functions and components",
+      "enabled": true,
+      "triggers": [
+        "on_function_create",
+        "on_component_create"
+      ],
+      "config": {
+        "test_frameworks": [
+          "jest",
+          "vitest",
+          "cargo_test"
+        ],
+        "coverage_threshold": 80
+      }
+    },
+    {
+      "name": "Type Safety Agent",
+      "description": "Ensures type safety across TypeScript and Rust code",
+      "enabled": true,
+      "triggers": [
+        "on_save",
+        "on_type_change"
+      ],
+      "config": {
+        "strict_mode": true,
+        "check_unused": true,
+        "infer_types": true
+      }
+    },
+    {
+      "name": "Performance Agent",
+      "description": "Identifies and suggests performance optimizations",
+      "enabled": true,
+      "triggers": [
+        "on_save",
+        "on_build"
+      ],
+      "config": {
+        "check_bundle_size": true,
+        "check_renders": true,
+        "check_async_operations": true
+      }
+    },
+    {
+      "name": "Security Agent",
+      "description": "Scans for security vulnerabilities and best practices",
+      "enabled": true,
+      "triggers": [
+        "on_save",
+        "on_dependency_change"
+      ],
+      "config": {
+        "check_dependencies": true,
+        "check_api_keys": true,
+        "check_input_validation": true
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "name": "New Feature Workflow",
+      "description": "Complete workflow for implementing new features",
+      "steps": [
+        "create_types",
+        "implement_logic",
+        "add_tests",
+        "update_docs",
+        "code_review"
+      ]
+    },
+    {
+      "name": "Bug Fix Workflow",
+      "description": "Workflow for fixing bugs",
+      "steps": [
+        "identify_root_cause",
+        "implement_fix",
+        "add_regression_tests",
+        "verify_fix"
+      ]
+    },
+    {
+      "name": "Refactoring Workflow",
+      "description": "Safe refactoring workflow",
+      "steps": [
+        "analyze_impact",
+        "create_tests",
+        "refactor_incrementally",
+        "verify_behavior"
+      ]
+    }
+  ]
+}
