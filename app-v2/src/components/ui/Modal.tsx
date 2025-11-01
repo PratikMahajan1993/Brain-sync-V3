@@ -118,9 +118,11 @@ export const Modal: React.FC<ModalProps> = ({
         className={clsx(
           'relative w-full bg-surface border border-border rounded-lg shadow-2xl',
           'animate-in zoom-in-95 duration-200',
+          'backdrop-blur-0', // Ensure no blur transparency
           sizeClasses[size],
           className
         )}
+        style={{ backgroundColor: 'var(--surface)' }} // Force opaque background
       >
         {/* Header */}
         {(title || showCloseButton) && (
@@ -150,7 +152,10 @@ export const Modal: React.FC<ModalProps> = ({
         )}
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto max-h-[calc(100vh-16rem)]">
+        <div
+          className="p-6 overflow-y-auto max-h-[calc(100vh-16rem)] bg-surface"
+          style={{ backgroundColor: 'var(--surface)' }} // Force opaque background
+        >
           {children}
         </div>
 

@@ -51,8 +51,13 @@ export const ProjectSettingsStep: React.FC<ProjectSettingsStepProps> = ({ onVali
     setGenerating(true);
     try {
       const { GeminiBootstrapClient } = await import('@shared/services/GeminiBootstrapClient');
+      if (!currentSession.gemini_initial_analysis) {
+        addToast('Please complete the initial prompt analysis first', 'warning');
+        return;
+      }
       const suggestions = await GeminiBootstrapClient.generateProjectSettings(
-        currentSession.initial_prompt || ''
+        currentSession.gemini_initial_analysis,
+        currentSession.id
       );
 
       // Populate fields with suggestions

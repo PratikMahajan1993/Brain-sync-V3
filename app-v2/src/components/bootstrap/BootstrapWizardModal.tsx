@@ -6,8 +6,15 @@ import { useToastStore } from '../../stores/useToastStore';
 import { Button } from '../ui/Button';
 import { Modal } from '../ui/Modal';
 import { Progress } from '../ui/Progress';
+import { AgentRosterStep } from './AgentRosterStep';
+import { ChunkReviewStep } from './ChunkReviewStep';
+import { FinalReviewStep } from './FinalReviewStep';
 import { InitialPromptStep } from './InitialPromptStep';
+import { KnowledgeContentStep } from './KnowledgeContentStep';
+import { KnowledgeTemplatesChoiceStep } from './KnowledgeTemplatesChoiceStep';
+import { KnowledgeTemplatesQuickSetupStep } from './KnowledgeTemplatesQuickSetupStep';
 import { ProjectSettingsStep } from './ProjectSettingsStep';
+import { SaveFilesStep } from './SaveFilesStep';
 
 interface BootstrapWizardModalProps {
   isOpen: boolean;
@@ -18,9 +25,12 @@ interface BootstrapWizardModalProps {
 const STEPS = [
   { number: 1, title: 'Initial Prompt', description: 'Describe your project idea' },
   { number: 2, title: 'Project Settings', description: 'Define your project details' },
-  { number: 3, title: 'Knowledge Files', description: 'Generate documentation' },
-  { number: 4, title: 'AI Agents', description: 'Configure AI specialists' },
-  { number: 5, title: 'Final Review', description: 'Review and confirm' },
+  { number: 3, title: 'Knowledge Templates', description: 'Choose template creation method' },
+  { number: 4, title: 'Knowledge Content', description: 'Generate file content' },
+  { number: 5, title: 'Save Files', description: 'Save and generate chunks' },
+  { number: 6, title: 'Chunk Review', description: 'Review generated chunks' },
+  { number: 7, title: 'AI Agents', description: 'Configure AI specialists' },
+  { number: 8, title: 'Final Review', description: 'Review and confirm' },
 ];
 
 export const BootstrapWizardModal: React.FC<BootstrapWizardModalProps> = ({
@@ -41,13 +51,15 @@ export const BootstrapWizardModal: React.FC<BootstrapWizardModalProps> = ({
   const { addToast } = useToastStore();
 
   const [canProceed, setCanProceed] = useState(false);
+  const [step3Choice, setStep3Choice] = useState<'none' | 'quick-setup' | 'synapse-chat'>('none');
+  const [createdProjectId, setCreatedProjectId] = useState<string | null>(null);
 
-  // Load session if resuming
+  // Reset step3Choice when modal closes or step changes
   React.useEffect(() => {
-    if (isOpen && sessionId) {
-      loadSession(sessionId);
+    if (!isOpen || currentStep !== 3) {
+      setStep3Choice('none');
     }
-  }, [isOpen, sessionId, loadSession]);
+  }, [isOpen, currentStep]);
 
   const handleNext = () => {
     if (currentStep < STEPS.length) {
@@ -166,19 +178,50 @@ export const BootstrapWizardModal: React.FC<BootstrapWizardModalProps> = ({
           <ProjectSettingsStep onValidityChange={setCanProceed} />
         )}
         {currentStep === 3 && (
-          <div className="text-center py-12">
-            <p className="text-textMuted">Knowledge Files Step - Coming Soon</p>
-          </div>
+          step3Choice === 'none' ? (
+            <KnowledgeTemplatesChoiceStep
+              existingFilesCount={(currentSession?.knowledge_files_data || []).length}
+              onChooseQuickSetup={() => {
+                setStep3Choice('quick-setup');
+                setCanProceed(false); // Will be set to true when templates are selected
+              }}
+              onChooseSynapseChat={() => {
+                setStep3Choice('synapse-chat');
+                // TODO: Open Synapse Chat modal
+                addToast('Synapse Chat integration coming soon', 'info');
+              }}
+            />
+          ) : step3Choice === 'quick-setup' ? (
+            <KnowledgeTemplatesQuickSetupStep
+              onValidityChange={setCanProceed}
+            />
+          ) : null
         )}
         {currentStep === 4 && (
-          <div className="text-center py-12">
-            <p className="text-textMuted">AI Agents Step - Coming Soon</p>
-          </div>
+          <KnowledgeContentStep onValidityChange={setCanProceed} />
         )}
         {currentStep === 5 && (
-          <div className="text-center py-12">
-            <p className="text-textMuted">Final Review Step - Coming Soon</p>
-          </div>
+          <SaveFilesStep onValidityChange={setCanProceed} />
+        )}
+        {currentStep === 6 && (
+          <ChunkReviewStep onValidityChange={setCanProceed} />
+        )}
+        {currentStep === 7 && (
+          <AgentRosterStep onValidityChange={setCanProceed} />
+        )}
+        {currentStep === 8 && (
+          <FinalReviewStep
+            onValidityChange={setCanProceed}
+            onComplete={(projectId) => {
+              setCreatedProjectId(projectId);
+              addToast('Project created successfully!', 'success');
+              setTimeout(() => {
+                resetWizard();
+                onClose();
+                // TODO: Navigate to project dashboard
+              }, 1500);
+            }}
+          />
         )}
       </div>
 
